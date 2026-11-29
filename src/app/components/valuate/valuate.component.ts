@@ -832,36 +832,64 @@ export class ValuateComponent implements OnInit {
 
   private getSeoTitle(stockName: string, language: string): string {
     const name = this.truncateStockName(stockName);
+    const currentPrice = this.getSeoCurrentPrice();
+    const lynchFairPrice = this.getSeoLynchFairPrice();
     if (language === 'ru') {
-      if (this.selectedTab === 'dcf_valuation') return `Оценка акции ${name} (${this.ticker}) по методу DCF | Валестор`;
-      if (this.selectedTab === 'overview') return `${name} (${this.ticker}): обзор акций | Валестор`;
-      return `Оценка акции ${name} (${this.ticker}) по методу Питера Линча | Валестор`;
+      if (this.selectedTab === 'dcf_valuation') return `Оценка акции ${name} (${this.ticker}) по методу DCF: цена ${currentPrice} | Валестор`;
+      if (this.selectedTab === 'overview') return `${name} (${this.ticker}): обзор акций, цена ${currentPrice} | Валестор`;
+      if (lynchFairPrice) return `Оценка акции ${name} (${this.ticker}) по методу Питера Линча: цена ${currentPrice}, справедливая стоимость ${lynchFairPrice} | Валестор`;
+      return `Оценка акции ${name} (${this.ticker}) по методу Питера Линча: цена ${currentPrice} | Валестор`;
     }
     if (language === 'es') {
-      if (this.selectedTab === 'dcf_valuation') return `Valoración de ${name} (${this.ticker}) mediante DCF | Valestor.com`;
-      if (this.selectedTab === 'overview') return `${name} (${this.ticker}): información de la acción | Valestor.com`;
-      return `Valoración de ${name} (${this.ticker}) según Peter Lynch | Valestor.com`;
+      if (this.selectedTab === 'dcf_valuation') return `Valoración de ${name} (${this.ticker}) mediante DCF: precio ${currentPrice} | Valestor.com`;
+      if (this.selectedTab === 'overview') return `${name} (${this.ticker}): información de la acción, precio ${currentPrice} | Valestor.com`;
+      if (lynchFairPrice) return `Valoración de ${name} (${this.ticker}) según Peter Lynch: precio ${currentPrice}, valor justo ${lynchFairPrice} | Valestor.com`;
+      return `Valoración de ${name} (${this.ticker}) según Peter Lynch: precio ${currentPrice} | Valestor.com`;
     }
-    if (this.selectedTab === 'dcf_valuation') return `${name} (${this.ticker}) DCF Valuation | Valestor.com`;
-    if (this.selectedTab === 'overview') return `${name} (${this.ticker}) Stock Overview | Valestor.com`;
-    return `${name} (${this.ticker}) Peter Lynch Fair Value | Valestor.com`;
+    if (this.selectedTab === 'dcf_valuation') return `${name} (${this.ticker}) DCF Valuation: price ${currentPrice} | Valestor.com`;
+    if (this.selectedTab === 'overview') return `${name} (${this.ticker}) Stock Overview: price ${currentPrice} | Valestor.com`;
+    if (lynchFairPrice) return `${name} (${this.ticker}) Peter Lynch Fair Value: price ${currentPrice}, fair value ${lynchFairPrice} | Valestor.com`;
+    return `${name} (${this.ticker}) Peter Lynch Fair Value: price ${currentPrice} | Valestor.com`;
   }
 
   private getSeoDescription(stockName: string, language: string): string {
     const name = this.truncateStockName(stockName);
+    const currentPrice = this.getSeoCurrentPrice();
+    const lynchFairPrice = this.getSeoLynchFairPrice();
     if (language === 'ru') {
-      if (this.selectedTab === 'dcf_valuation') return `Рассчитайте справедливую стоимость акции ${name} (${this.ticker}) с помощью модели дисконтированных денежных потоков (DCF).`;
-      if (this.selectedTab === 'overview') return `Основные финансовые показатели и информация об акции ${name} (${this.ticker}).`;
-      return `Рассчитайте справедливую стоимость акции ${name} (${this.ticker}) по методу Питера Линча. Узнайте потенциал роста или снижения акции.`;
+      if (this.selectedTab === 'dcf_valuation') return `Рассчитайте справедливую стоимость акции ${name} (${this.ticker}) с помощью модели дисконтированных денежных потоков (DCF). Текущая цена: ${currentPrice}.`;
+      if (this.selectedTab === 'overview') return `Основные финансовые показатели и информация об акции ${name} (${this.ticker}). Текущая цена: ${currentPrice}.`;
+      if (lynchFairPrice) return `Рассчитайте справедливую стоимость акции ${name} (${this.ticker}) по методу Питера Линча. Текущая цена: ${currentPrice}. Справедливая стоимость по Питеру Линчу: ${lynchFairPrice}.`;
+      return `Рассчитайте справедливую стоимость акции ${name} (${this.ticker}) по методу Питера Линча. Текущая цена: ${currentPrice}. Узнайте потенциал роста или снижения акции.`;
     }
     if (language === 'es') {
-      if (this.selectedTab === 'dcf_valuation') return `Calcula el valor justo de ${name} (${this.ticker}) mediante el modelo de flujo de caja descontado (DCF).`;
-      if (this.selectedTab === 'overview') return `Indicadores financieros e información sobre las acciones de ${name} (${this.ticker}).`;
-      return `Calcula el valor justo de ${name} (${this.ticker}) según el método de Peter Lynch y descubre su potencial de subida o caída.`;
+      if (this.selectedTab === 'dcf_valuation') return `Calcula el valor justo de ${name} (${this.ticker}) mediante el modelo de flujo de caja descontado (DCF). Precio actual: ${currentPrice}.`;
+      if (this.selectedTab === 'overview') return `Indicadores financieros e información sobre las acciones de ${name} (${this.ticker}). Precio actual: ${currentPrice}.`;
+      if (lynchFairPrice) return `Calcula el valor justo de ${name} (${this.ticker}) según el método de Peter Lynch. Precio actual: ${currentPrice}. Valor justo según Peter Lynch: ${lynchFairPrice}.`;
+      return `Calcula el valor justo de ${name} (${this.ticker}) según el método de Peter Lynch. Precio actual: ${currentPrice}. Descubre su potencial de subida o caída.`;
     }
-    if (this.selectedTab === 'dcf_valuation') return `Calculate ${name} (${this.ticker}) fair value using the discounted cash flow (DCF) model.`;
-    if (this.selectedTab === 'overview') return `Key financial metrics and stock information for ${name} (${this.ticker}).`;
-    return `Calculate ${name} (${this.ticker}) fair value using the Peter Lynch formula and learn its upside or downside potential.`;
+    if (this.selectedTab === 'dcf_valuation') return `Calculate ${name} (${this.ticker}) fair value using the discounted cash flow (DCF) model. Current price: ${currentPrice}.`;
+    if (this.selectedTab === 'overview') return `Key financial metrics and stock information for ${name} (${this.ticker}). Current price: ${currentPrice}.`;
+    if (lynchFairPrice) return `Calculate ${name} (${this.ticker}) fair value using the Peter Lynch formula. Current price: ${currentPrice}. Peter Lynch fair value: ${lynchFairPrice}.`;
+    return `Calculate ${name} (${this.ticker}) fair value using the Peter Lynch formula. Current price: ${currentPrice}. Learn its upside or downside potential.`;
+  }
+
+  private getSeoCurrentPrice(): string {
+    if (!this.stockInfo || typeof this.stockInfo.price !== 'number' || !Number.isFinite(this.stockInfo.price)) {
+      return this.naText;
+    }
+    return this.round(this.stockInfo.price, this.exchange);
+  }
+
+  private getSeoLynchFairPrice(): string | null {
+    if (this.selectedTab !== 'peter_lynch_valuation' ||
+        !this.valuation ||
+        typeof this.valuation.fairPrice !== 'number' ||
+        !Number.isFinite(this.valuation.fairPrice) ||
+        this.valuation.fairPrice <= 0) {
+      return null;
+    }
+    return this.round(this.valuation.fairPrice, this.exchange);
   }
 
   getYearToYearGrowhtRate(prev:number, current: number):number{
