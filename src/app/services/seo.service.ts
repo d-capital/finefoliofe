@@ -12,6 +12,8 @@ export class SeoService {
     // Example: /ru/contacts?id=1 -> /contacts
     let pathWithoutQuery = urlPath.split('?')[0];
     let cleanPath = pathWithoutQuery.replace(/^\/(ru|es)(\/|$)/, '/').replace(/\/$/, '');
+    const language = pathWithoutQuery.match(/^\/(ru|es)(\/|$)/)?.[1] ?? 'en';
+    this.dom.documentElement.lang = language;
     
     // Ensure it starts with a slash but isn't just double slashes
     if (!cleanPath.startsWith('/')) cleanPath = '/' + cleanPath;
