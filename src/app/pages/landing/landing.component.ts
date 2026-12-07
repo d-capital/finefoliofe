@@ -1,85 +1,86 @@
 import { Component, OnInit } from '@angular/core';
-import { HowItWorksComponent } from '../../components/how-it-works/how-it-works.component';
-import { FairValueComponent } from '../../components/fair-value/fair-value.component';
-import { FaqComponent } from '../../components/faq/faq.component';
+import { Meta, Title } from '@angular/platform-browser';
+import { Router } from '@angular/router';
 import { ValuationHeroComponent } from '../../components/valuation-hero/valuation-hero.component';
-import { ScreenerAfterScreeningComponent } from '../../components/screener-after-screening/screener-after-screening.component';
-import { Title, Meta } from '@angular/platform-browser';
-import { ExamplesComponent } from '../../components/examples/examples.component';
+import { ValuationMethodSelectorComponent } from '../../components/valuation-method-selector/valuation-method-selector.component';
 import { ReliableDataComponent } from '../../components/reliable-data/reliable-data.component';
-import { BrowserStorageService } from '../../services/browser-storage.service';
-import { QuoteSectionComponent } from '../../components/quote-section/quote-section.component';
-import { Labels } from '../../dto/labels/labels.model';
-import { ScreenerResultsComponent } from '../../components/screener-results/screener-results.component';
+import { HowItWorksComponent } from '../../components/how-it-works/how-it-works.component';
+import { ExamplesComponent } from '../../components/examples/examples.component';
 import { BlogPreviewComponent } from '../../components/blog-preview/blog-preview.component';
-import { SectorPegComponent } from '../../components/sector-peg/sector-peg.component';
+import { FaqComponent } from '../../components/faq/faq.component';
+import { ScreenerAfterScreeningComponent } from "../../components/screener-after-screening/screener-after-screening.component";
+
+type LandingLanguage = 'en' | 'ru' | 'es';
 
 @Component({
   selector: 'app-landing',
   imports: [
     ValuationHeroComponent,
-    HowItWorksComponent,
-    FairValueComponent,
-    FaqComponent,
-    ScreenerAfterScreeningComponent,
-    ExamplesComponent,
+    ValuationMethodSelectorComponent,
     ReliableDataComponent,
-    QuoteSectionComponent,
-    ScreenerResultsComponent,
+    HowItWorksComponent,
+    ExamplesComponent,
     BlogPreviewComponent,
-    SectorPegComponent
-],
+    FaqComponent,
+    ScreenerAfterScreeningComponent
+  ],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.css'
 })
 export class LandingComponent implements OnInit {
+  language: LandingLanguage = 'en';
+  peterLynchUrl = '/peter-lynch-stock-valuation';
+  dcfUrl = '/dcf-valuation-calculator';
+  title = 'Stock Valuation Tools for Informed Investing';
+  subtitle = 'Explore a stock’s potential with clear, data-driven valuation tools. Choose a method that fits your analysis.';
+  methodsHeading = 'Choose your valuation method';
+  peterLynchTitle = 'Peter Lynch stock valuation';
+  peterLynchDescription = 'Estimate fair value using Peter Lynch’s approach to growth at a reasonable price.';
+  dcfTitle = 'Discounted cash flow (DCF) valuation';
+  dcfDescription = 'Estimate intrinsic value by discounting a company’s projected future cash flows.';
+  peterLynchLink = 'Peter Lynch valuation';
+  dcfLink = 'DCF valuation';
+
   constructor(
-    private titleService: Title, 
+    private titleService: Title,
     private metaService: Meta,
-    private browserStorageService: BrowserStorageService
+    private router: Router
   ) {}
 
-  pageLanguage!: string;
-
-  languageLabels!: Labels;
-
-  erSearchTextEn:string = "Side-by-Side Currency Comparison:";
-  erSearchTextRu:string = "Сравнение валют"; 
-  erSearchTextEs:string = "Comparación de monedas lado a lado:";
-  erSearchText:string = "Side-by-Side Currency Comparison:"
-
-  historySearchTextEn:string = "Historical Data Download:";
-  historySearchTextRu:string = "Скачать исторические данные:"; 
-  historySearchTextEs:string = "Descarga de datos históricos:";
-  historySearchText:string = "Historical Data Download:"
-
   ngOnInit(): void {
-    var language = this.browserStorageService.getItem('language');
-    if (language == 'ru') {
-      this.erSearchText = this.erSearchTextRu;
-      this.historySearchText = this.historySearchTextRu;
-      this.titleService.setTitle('Валестор - Метод Питера Линча | Найди недооцененные акции с потенциалом роста для своего инвестиционного портфеля');
-      this.metaService.updateTag({
-        name: 'description',
-        content: 'Перед тем как покупать или продавать акцию узнай справедливую стоимость, оценку недооцененности или переоцененности, потенциал роста или снижения по методу Питера Линча'
-      });
-    } else if (language == 'es') {
-      this.erSearchText = this.erSearchTextEs;
-      this.historySearchText = this.historySearchTextEs;
-      this.titleService.setTitle('Valestor - Calculadora de valor razonable de Peter Lynch | Valoración automatizada de acciones');
-      this.metaService.updateTag({
-        name: 'description',
-        content: 'Calcule el valor razonable al instante con nuestra herramienta automatizada basada en la fórmula de Peter Lynch.'
-      });
-    } else {
-      this.erSearchText = this.erSearchTextEn;
-      this.historySearchText = this.historySearchTextEn;
-      this.titleService.setTitle('Peter Lynch Fair Value Calculator: Instant Automated Stock Valuation | Valestor.com');
-      this.metaService.updateTag({
-        name: 'description',
-        content: 'Calculate fair value instantly using our automated Peter Lynch formula tool. Find out if a stock is undervalued or overvalued before you invest. Make smart decisions with our stock valuation calculator.'
-      });
+    const languagePrefix = this.router.url.split('?')[0].split('/')[1];
+    this.language = languagePrefix === 'ru' || languagePrefix === 'es' ? languagePrefix : 'en';
+
+    if (this.language === 'ru') {
+      this.peterLynchUrl = '/ru/peter-lynch-stock-valuation';
+      this.dcfUrl = '/ru/dcf-valuation-calculator';
+      this.title = 'Оценка акций — инструменты для инвесторов | Valestor';
+      this.subtitle = 'Оцените потенциал акций с помощью понятных инструментов фундаментального анализа. Выберите подходящий метод.';
+      this.methodsHeading = 'Выберите метод оценки';
+      this.peterLynchTitle = 'Оценка акций по методу Питера Линча';
+      this.peterLynchDescription = 'Оцените справедливую стоимость акций с помощью подхода Питера Линча к инвестициям в рост по разумной цене.';
+      this.dcfTitle = 'Оценка акций методом DCF';
+      this.dcfDescription = 'Рассчитайте внутреннюю стоимость, дисконтируя прогнозируемые денежные потоки.';
+      this.peterLynchLink = 'Метод Питера Линча';
+      this.dcfLink = 'Оценка методом DCF';
+    } else if (this.language === 'es') {
+      this.peterLynchUrl = '/es/peter-lynch-stock-valuation';
+      this.dcfUrl = '/es/dcf-valuation-calculator';
+      this.title = 'Herramientas de valoración de acciones para invertir | Valestor';
+      this.subtitle = 'Analiza el potencial de una acción con herramientas claras de valoración fundamental. Elige el método que mejor se adapte a tu análisis.';
+      this.methodsHeading = 'Elige un método de valoración';
+      this.peterLynchTitle = 'Valoración de acciones de Peter Lynch';
+      this.peterLynchDescription = 'Estima el valor razonable con el enfoque de Peter Lynch de crecimiento a un precio razonable.';
+      this.dcfTitle = 'Valoración por flujo de caja descontado (DCF)';
+      this.dcfDescription = 'Explora el valor intrínseco descontando los flujos de caja futuros proyectados.';
+      this.peterLynchLink = 'Explora el método de Peter Lynch';
+      this.dcfLink = 'Explora la valoración DCF';
     }
-    this.pageLanguage = language ? language : 'en';
+
+    this.titleService.setTitle(this.title);
+    this.metaService.updateTag({
+      name: 'description',
+      content: this.subtitle
+    });
   }
 }

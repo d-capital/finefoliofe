@@ -1,5 +1,5 @@
 import { NgFor, NgIf } from '@angular/common';
-import { Component, HostListener, OnInit, EventEmitter, Output } from '@angular/core';
+import { Component, HostListener, OnInit, EventEmitter, Output, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { BrowserStorageService } from '../../services/browser-storage.service';
@@ -14,6 +14,7 @@ declare var ym: any;
 })
 export class SearchComponent implements OnInit {
   @Output() close = new EventEmitter<void>();
+  @Input() valuationMethod: 'peter-lynch' | 'dcf' = 'peter-lynch';
   assets: string[] = [
     "NASDAQ:AACB:Artius II Acquisition Inc. Class A Ordinary Shares",
     "NASDAQ:AACBR:Artius II Acquisition Inc. Rights",
@@ -20906,13 +20907,16 @@ export class SearchComponent implements OnInit {
     private browserStorageService: BrowserStorageService,
     private windowService: WindowService
   ) {
+    const routeLanguage = this.router.url.split('?')[0].split('/')[1];
     const storedLang = this.browserStorageService.getItem('language');
-    this.pageLanguage = storedLang || 'en';
+    this.pageLanguage = routeLanguage === 'ru' || routeLanguage === 'es'
+      ? routeLanguage
+      : storedLang || 'en';
     this.lang = this.pageLanguage ? this.pageLanguage : 'en';
   }
 
   ngOnInit(): void {
-    var language = this.browserStorageService.getItem('language');
+    const language = this.pageLanguage;
     if (language == 'ru') {
       this.placeholder = this.placeholderRu;
       this.assets = this.assetsru;
@@ -20978,14 +20982,15 @@ export class SearchComponent implements OnInit {
       ym(106716051,'reachGoal','selected_ticker');
     }
     let path = '';
+    const calculatorPath = this.valuationMethod === 'dcf' ? 'dcf-calculator' : 'peter-lynch-fair-value-calculator';
     if (this.lang === 'ru') {
-      path = `/ru/stocks/${exchange}-${ticker}/peter-lynch-fair-value-calculator`;
+      path = `/ru/stocks/${exchange}-${ticker}/${calculatorPath}`;
     } 
     else if (this.lang === 'es') {
-      path = `/es/stocks/${exchange}-${ticker}/peter-lynch-fair-value-calculator`;
+      path = `/es/stocks/${exchange}-${ticker}/${calculatorPath}`;
     }
     else {
-      path = `/stocks/${exchange}-${ticker}/peter-lynch-fair-value-calculator`;
+      path = `/stocks/${exchange}-${ticker}/${calculatorPath}`;
     }
     this.router.navigate([path])
       .then(() => {

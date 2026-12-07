@@ -1,0 +1,21 @@
+<section class="valuation-method-selector" aria-labelledby="valuation-methods-heading">
+  <h2 id="valuation-methods-heading">{{ title }}</h2>
+  <div class="method-grid">
+    <a class="method-card" [routerLink]="peterLynchUrl">
+      <h3>{{ peterLynchTitle }}</h3>
+      <p>{{ peterLynchDescription }}</p>
+      <span class="method-link">
+        {{ peterLynchLink }}
+        <span aria-hidden="true">→</span>
+      </span>
+    </a>
+    <a class="method-card" [routerLink]="dcfUrl">
+      <h3>{{ dcfTitle }}</h3>
+      <p>{{ dcfDescription }}</p>
+      <span class="method-link">
+        {{ dcfLink }}
+        <span aria-hidden="true">→</span>
+      </span>
+    </a>
+  </div>
+</section>

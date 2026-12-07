@@ -1,8 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { SearchComponent } from '../search/search.component';
 import { BrowserStorageService } from '../../services/browser-storage.service';
-import { Labels } from '../../dto/labels/labels.model';
 
 @Component({
   selector: 'app-valuation-hero',
@@ -11,6 +10,9 @@ import { Labels } from '../../dto/labels/labels.model';
   styleUrl: './valuation-hero.component.css'
 })
 export class ValuationHeroComponent implements OnInit {
+  @Input() headingText?: string;
+  @Input() descriptionText?: string;
+  @Input() compact = false;
 
   title:string = "Peter Lynch Fair Value Calculator";
   subtitle:string = "Invest like Peter Lynch. Find out the fair value of a stock using Peter Lynch's formula. Before buying or selling a stock, find out whether it's undervalued or overvalued to make smart investment decisions.";
@@ -23,10 +25,16 @@ export class ValuationHeroComponent implements OnInit {
 
   pageLanguage:string = 'en';
 
-  constructor(private browserStorageService: BrowserStorageService) {}
+  constructor(
+    private browserStorageService: BrowserStorageService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
-    var language = this.browserStorageService.getItem('language');
+    const routeLanguage = this.router.url.split('?')[0].split('/')[1];
+    const language = routeLanguage === 'ru' || routeLanguage === 'es'
+      ? routeLanguage
+      : this.browserStorageService.getItem('language');
     this.pageLanguage = language ? language : 'en';
     if(language == 'ru'){
       this.title = this.titleRu;
@@ -37,5 +45,7 @@ export class ValuationHeroComponent implements OnInit {
       this.subtitle = this.subtitleEs;
 
     }
+    this.title = this.headingText ?? this.title;
+    this.subtitle = this.descriptionText ?? this.subtitle;
   }
 }
