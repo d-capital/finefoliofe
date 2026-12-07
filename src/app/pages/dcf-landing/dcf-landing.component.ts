@@ -1,13 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { SearchComponent } from '../../components/search/search.component';
+import { ValuationHeroComponent } from '../../components/valuation-hero/valuation-hero.component';
+import { DcfCalculationExplanationComponent } from '../../components/dcf-calculation-explanation/dcf-calculation-explanation.component';
+import { QuoteSectionComponent, QuoteSectionContent } from '../../components/quote-section/quote-section.component';
 
 @Component({
   selector: 'app-dcf-landing',
-  imports: [ SearchComponent],
+  imports: [ValuationHeroComponent, QuoteSectionComponent, DcfCalculationExplanationComponent],
   templateUrl: './dcf-landing.component.html',
-  styleUrl: './dcf-landing.component.css'
 })
 export class DcfLandingComponent implements OnInit {
   homeUrl = '/';
@@ -16,6 +17,13 @@ export class DcfLandingComponent implements OnInit {
   subtitle = 'Use discounted cash flow analysis to estimate a company’s intrinsic value from projected future cash flows.';
   homeLink = 'Valestor stock valuation tools';
   peterLynchLink = 'Compare with Peter Lynch stock valuation';
+  adamSmithQuote: QuoteSectionContent = {
+    screenshot: 'adam-smith-portrait.png',
+    screenshotAlt: 'Portrait of Adam Smith',
+    text: 'The real price of every thing, what every thing really costs to the man who wants to acquire it, is the toil and trouble of acquiring it.',
+    author: 'Adam Smith',
+    authorSubtitle: 'Scottish economist and philosopher, 1723-1790'
+  };
 
   constructor(
     private titleService: Title,

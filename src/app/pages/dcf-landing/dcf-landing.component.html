@@ -1,9 +1,8 @@
-<section class="dcf-content">
-  <h1>{{ title }}</h1>
-  <p class="intro">{{ subtitle }}</p>
-  <app-search valuationMethod="dcf"></app-search>
-  <!--nav class="landing-navigation" aria-label="Valuation pages">
-    <a [routerLink]="homeUrl">{{ homeLink }}</a>
-    <a [routerLink]="peterLynchUrl">{{ peterLynchLink }}</a>
-  </nav-->
-</section>
+<app-valuation-hero
+  [headingText]="title"
+  [descriptionText]="subtitle"
+  valuationMethod="dcf">
+</app-valuation-hero>
+
+<app-quote-section [content]="adamSmithQuote"></app-quote-section>
+<app-dcf-calculation-explanation></app-dcf-calculation-explanation>

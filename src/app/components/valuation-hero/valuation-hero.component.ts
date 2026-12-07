@@ -13,6 +13,7 @@ export class ValuationHeroComponent implements OnInit {
   @Input() headingText?: string;
   @Input() descriptionText?: string;
   @Input() compact = false;
+  @Input() valuationMethod: 'peter-lynch' | 'dcf' = 'peter-lynch';
 
   title:string = "Peter Lynch Fair Value Calculator";
   subtitle:string = "Invest like Peter Lynch. Find out the fair value of a stock using Peter Lynch's formula. Before buying or selling a stock, find out whether it's undervalued or overvalued to make smart investment decisions.";
