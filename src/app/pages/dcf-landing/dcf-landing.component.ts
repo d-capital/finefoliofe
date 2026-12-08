@@ -40,6 +40,13 @@ export class DcfLandingComponent implements OnInit {
       this.subtitle = 'Оцените внутреннюю стоимость компании методом дисконтирования прогнозируемых денежных потоков.';
       this.homeLink = 'Инструменты оценки акций Valestor';
       this.peterLynchLink = 'Сравнить с методом Питера Линча';
+      this.adamSmithQuote = {
+        screenshot: 'adam-smith-portrait.png',
+        screenshotAlt: 'Портрет Адама Смита',
+        text: 'Настоящая цена каждой вещи, то есть то, во что она действительно обходится тому, кто хочет её приобрести, — это труд и хлопоты, затраченные на её получение.',
+        author: 'Адам Смит',
+        authorSubtitle: 'Шотландский экономист и философ, 1723–1790'
+      };
     } else if (languagePrefix === 'es') {
       this.homeUrl = '/es';
       this.peterLynchUrl = '/es/peter-lynch-stock-valuation';
@@ -47,6 +54,13 @@ export class DcfLandingComponent implements OnInit {
       this.subtitle = 'Utiliza el análisis de flujo de caja descontado para estimar el valor intrínseco de una empresa a partir de sus flujos futuros proyectados.';
       this.homeLink = 'Herramientas de valoración de acciones de Valestor';
       this.peterLynchLink = 'Comparar con la valoración de Peter Lynch';
+      this.adamSmithQuote = {
+        screenshot: 'adam-smith-portrait.png',
+        screenshotAlt: 'Retrato de Adam Smith',
+        text: 'El precio real de cada cosa, lo que realmente cuesta a quien desea adquirirla, es el trabajo y la molestia de obtenerla.',
+        author: 'Adam Smith',
+        authorSubtitle: 'Economista y filósofo escocés, 1723-1790'
+      };
     }
 
     this.titleService.setTitle(this.title);
