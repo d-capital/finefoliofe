@@ -5,6 +5,7 @@ import { of } from 'rxjs';
 
 import { ArticleComponent } from './article.component';
 import { Article, ArticleService } from '../../services/article.service';
+import { SeoService } from '../../services/seo.service';
 
 describe('ArticleComponent', () => {
   let component: ArticleComponent;
@@ -12,6 +13,7 @@ describe('ArticleComponent', () => {
   let articleService: jasmine.SpyObj<ArticleService>;
   let titleService: jasmine.SpyObj<Title>;
   let metaService: jasmine.SpyObj<Meta>;
+  let seoService: jasmine.SpyObj<SeoService>;
   const article: Article = {
     id: 1,
     urlName: 'metod-dcf',
@@ -29,6 +31,7 @@ describe('ArticleComponent', () => {
     articleService.getArticle.and.returnValue(of(article));
     titleService = jasmine.createSpyObj<Title>('Title', ['setTitle']);
     metaService = jasmine.createSpyObj<Meta>('Meta', ['updateTag']);
+    seoService = jasmine.createSpyObj<SeoService>('SeoService', ['updateArticleSeo']);
 
     await TestBed.configureTestingModule({
       imports: [ArticleComponent],
@@ -36,7 +39,8 @@ describe('ArticleComponent', () => {
         { provide: ArticleService, useValue: articleService },
         { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ id: 'metod-dcf' })) } },
         { provide: Title, useValue: titleService },
-        { provide: Meta, useValue: metaService }
+        { provide: Meta, useValue: metaService },
+        { provide: SeoService, useValue: seoService }
       ]
     })
     .compileComponents();
@@ -66,5 +70,6 @@ describe('ArticleComponent', () => {
       property: 'og:description',
       content: article.metaDescription
     });
+    expect(seoService.updateArticleSeo).toHaveBeenCalledWith(article.language, article.urlName);
   });
 });

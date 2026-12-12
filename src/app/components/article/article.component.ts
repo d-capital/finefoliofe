@@ -4,6 +4,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { EMPTY } from 'rxjs';
 import { catchError, distinctUntilChanged, filter, map, switchMap } from 'rxjs/operators';
 import { Article, ArticleService } from '../../services/article.service';
+import { SeoService } from '../../services/seo.service';
 
 @Component({
   selector: 'app-article',
@@ -21,7 +22,8 @@ export class ArticleComponent implements OnInit {
     private articleService: ArticleService,
     private route: ActivatedRoute,
     private titleService: Title,
-    private metaService: Meta
+    private metaService: Meta,
+    private seoService: SeoService
   ) {}
 
   ngOnInit(): void {
@@ -40,6 +42,7 @@ export class ArticleComponent implements OnInit {
       this.title = article.title;
       this.content = article.content;
       this.publishedAt = article.publishedAt ?? '';
+      this.seoService.updateArticleSeo(article.language, article.urlName);
 
       const metaTitle = article.metaTitle || article.title;
       const metaDescription = article.metaDescription || article.excerpt;

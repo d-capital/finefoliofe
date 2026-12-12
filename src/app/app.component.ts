@@ -1,5 +1,5 @@
 import { Component, OnInit, Injectable, Inject } from '@angular/core';
-import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
+import { Router, RouterOutlet, NavigationEnd, NavigationStart } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
 import { DOCUMENT } from '@angular/common';
@@ -31,31 +31,36 @@ export class AppComponent implements OnInit {
     this.syncLanguageWithUrl();
     // Listen for navigation events to keep language in sync
     this.windowService.addEventListener('popstate', () => this.syncLanguageWithUrl());
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationStart)
+    ).subscribe(event => {
+      this.syncLanguageWithUrl(event.url);
+    });
   }
 
-  syncLanguageWithUrl() {
-    const pathname = this.windowService.pathname;
-    const pathSegment = pathname.split('/')[1];
+  syncLanguageWithUrl(pathname = this.windowService.pathname) {
+    const path = pathname.split(/[?#]/, 1)[0] || '/';
+    const pathSegment = path.split('/')[1];
     const isUserLangSet = this.browserStorageService.getItem('isUserLangSet');
-    if (isUserLangSet !== 'yes') {
-      if (pathSegment === 'ru') {
-        this.browserStorageService.setItem('language', 'ru');
-        this.browserStorageService.setItem('isUserLangSet', 'yes');
-      } else if (pathSegment === 'es') {
-        this.browserStorageService.setItem('language', 'es');
-        this.browserStorageService.setItem('isUserLangSet', 'yes');
-      } else {
-        this.browserStorageService.setItem('language', 'en');
-        this.browserStorageService.setItem('isUserLangSet', 'yes');
-      }
+    const language = pathSegment === 'ru' || pathSegment === 'es'
+      ? pathSegment
+      : path !== '/'
+        ? 'en'
+        : isUserLangSet === 'yes'
+          ? null
+          : 'en';
+
+    if (language) {
+      this.browserStorageService.setItem('language', language);
+      this.browserStorageService.setItem('isUserLangSet', 'yes');
     }
   }
   ngOnInit(): void {
     this.analyticsService.loadIfConsented();
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
-    ).subscribe(() => {
-      this.seoService.updateSeoTags(this.windowService.pathname);
+    ).subscribe(event => {
+      this.seoService.updateSeoTags(event.urlAfterRedirects);
     });
     this.reloadLayout();
     // Redirect to /ru if language is ru and path is /

@@ -10,7 +10,7 @@ export class SeoService {
   updateSeoTags(urlPath: string) {
     // 1. Get the "Clean Path" (remove /ru, /es and query params)
     // Example: /ru/contacts?id=1 -> /contacts
-    let pathWithoutQuery = urlPath.split('?')[0];
+    let pathWithoutQuery = urlPath.split(/[?#]/, 1)[0] || '/';
     let cleanPath = pathWithoutQuery.replace(/^\/(ru|es)(\/|$)/, '/').replace(/\/$/, '');
     const language = pathWithoutQuery.match(/^\/(ru|es)(\/|$)/)?.[1] ?? 'en';
     this.dom.documentElement.lang = language;
@@ -34,6 +34,19 @@ export class SeoService {
     this.setLinkTag('alternate', ruUrl, 'ru');
     this.setLinkTag('alternate', esUrl, 'es');
     this.setLinkTag('alternate', enUrl, 'x-default'); // Usually points to default/root
+  }
+
+  updateArticleSeo(language: string, urlName: string) {
+    const articleLanguage = language === 'ru' || language === 'es' ? language : 'en';
+    const languagePrefix = articleLanguage === 'en' ? '' : `/${articleLanguage}`;
+    const articlePath = `${languagePrefix}/article/${encodeURIComponent(urlName)}`;
+
+    this.dom.documentElement.lang = articleLanguage;
+    this.setLinkTag('canonical', `${this.baseUrl}${articlePath}`);
+
+    this.dom.querySelectorAll("link[rel='alternate'][hreflang]").forEach(element => {
+      element.remove();
+    });
   }
 
   private setLinkTag(rel: string, href: string, hreflang?: string) {
