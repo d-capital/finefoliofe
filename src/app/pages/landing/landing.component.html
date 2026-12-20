@@ -1,11 +1,24 @@
-<app-valuation-hero></app-valuation-hero>
-<app-quote-section></app-quote-section>
-<app-screener-results></app-screener-results>
-<app-sector-peg></app-sector-peg>
+<app-valuation-hero
+  [headingText]="title"
+  [descriptionText]="subtitle"
+  [compact]="true">
+</app-valuation-hero>
+
+<app-valuation-method-selector
+  [title]="methodsHeading"
+  [peterLynchTitle]="peterLynchTitle"
+  [peterLynchDescription]="peterLynchDescription"
+  [peterLynchUrl]="peterLynchUrl"
+  [peterLynchLink]="peterLynchLink"
+  [dcfTitle]="dcfTitle"
+  [dcfDescription]="dcfDescription"
+  [dcfUrl]="dcfUrl"
+  [dcfLink]="dcfLink">
+</app-valuation-method-selector>
+
 <app-reliable-data></app-reliable-data>
 <app-how-it-works></app-how-it-works>
-<app-fair-value></app-fair-value>
-<app-screener-after-screening></app-screener-after-screening>
 <app-examples></app-examples>
+<app-screener-after-screening></app-screener-after-screening>
 <app-blog-preview></app-blog-preview>
 <app-faq></app-faq>

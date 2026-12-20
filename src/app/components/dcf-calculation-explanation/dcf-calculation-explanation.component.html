@@ -1,0 +1,13 @@
+<section class="dcf-explanation">
+  <h2>{{ title }}</h2>
+  <div class="cards">
+    <article class="card" *ngFor="let card of cards">
+      <img class="card-image" [src]="card.image" [alt]="card.imageAlt" loading="lazy">
+      <!--div class="formula">{{ card.formula }}</div-->
+      <div class="card-content">
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.description }}</p>
+      </div>
+    </article>
+  </div>
+</section>

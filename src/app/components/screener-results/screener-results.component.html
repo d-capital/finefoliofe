@@ -66,9 +66,9 @@
                     </td>
                     <td>{{r.exchange}}</td>
                     <td>{{r.name}}</td>
-                    <td>{{r.price}}</td>
-                    <td>{{r.eps}}</td>
-                    <td>{{r.netIncome5yCagr | percent:'1.0-2'}}</td>
+                    <td>{{r.price | number:'1.2-2'}}</td>
+                    <td>{{r.eps | number:'1.2-2'}}</td>
+                    <td>{{r.netIncome5yCagr | percent:'1.0-0'}}</td>
                 </tr>
             </tbody>
         </table>

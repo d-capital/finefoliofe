@@ -1,9 +1,9 @@
-<section class="hero-bg">
+<section class="hero-bg" [class.compact]="compact">
   <div class="hero-content">
     <h1 class="hero-title">{{title}}</h1>
     <p class="hero-subtitle">
       {{subtitle}}
     </p>
-    <app-search></app-search>
+    <app-search [valuationMethod]="valuationMethod"></app-search>
   </div>
 </section>

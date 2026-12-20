@@ -83,6 +83,16 @@ export class FaqComponent implements OnInit {
           id:10,
           q: "Что такое стоимостное инвестирование?",
           a: "<p><span>Стоимостное инвестирование (value investing) – это стратегия, при которой инвестор покупает акции публичных компаний, которые кажутся недооцененными рынком по сравнению с их внутренней или справедливой стоимостью. Цель состоит в том, чтобы заработать на разнице между низкой ценой покупки и последующим ростом цены до справедливого уровня. Основоположники этой стратегии – Бенджамин Грэм и Дэвид Додд. Известные сторонники - Уоррен Баффет, Чарли Мангер, Питер Линч, Джон Темплтон, Дэвид Дреман, Дэниэл Лоэб, Сет Кларман.</span></p> <p>Ключевые принципы стоимостного инвестирования:</p> <ul> <li>Поиск недооцененных активов: инвесторы ищут компании, чьи акции торгуются ниже их внутренней стоимости</li> <li>Фундаментальный анализ: для определения внутренней стоимости используются фундаментальные показатели компании, такие как финансовая отчетность, прибыльность, активы и дивиденды</li> <li>«Запас прочности»: покупка акций ниже их внутренней стоимости создает «запас прочности», который защищает инвестора от возможных рисков и ухудшения ситуации</li> <li>Долгосрочный горизонт: Это, как правило, долгосрочная стратегия, где инвесторы готовы держать акции, игнорируя краткосрочные колебания рынка</li> </ul>"
+        },
+        {
+          id: 11,
+          q: "Что такое DCF FCF?",
+          a: "DCF FCF (Discounted Cash Flow based on Free Cash Flow) — это метод оценки справедливой стоимости компании на основе дисконтирования будущих свободных денежных потоков (Free Cash Flow). Метод предполагает, что стоимость бизнеса определяется денежными средствами, которые компания сможет генерировать в будущем. Прогнозируемые денежные потоки дисконтируются с учетом временной стоимости денег и рисков бизнеса, после чего учитываются чистый долг и количество акций в обращении. Полученная оценка позволяет определить предполагаемую справедливую стоимость одной акции."
+        },
+        {
+          id: 12,
+          q: "Когда лучше использовать DCF FCF?",
+          a: "Метод DCF FCF особенно полезен для оценки компаний со стабильными и прогнозируемыми денежными потоками, понятной бизнес-моделью и относительно устойчивыми финансовыми показателями. Он позволяет оценить внутреннюю стоимость бизнеса независимо от текущих рыночных котировок и сравнить ее с ценой акций. DCF также подходит для компаний, активно инвестирующих в развитие, если их будущие денежные потоки можно обоснованно спрогнозировать. Метод менее надежен для молодых, быстрорастущих или убыточных компаний, а также для бизнеса с сильно нестабильным денежным потоком, поскольку результат существенно зависит от предположений о будущем росте и ставке дисконтирования."
         }
       ];
     } 
@@ -143,8 +153,17 @@ export class FaqComponent implements OnInit {
           id:10,
           q: "¿Qué es la inversión en valor?",
           a: "Comprender el marco de la inversión en valor<p>El panorama de la inversión presenta una metodología conocida como inversión en valor, en la que los especuladores (inversores) adquieren acciones de entidades públicas que los mercados financieros perciben como cotizadas por debajo de su valor real o justo. El objetivo final gira en torno a beneficiarse de la disparidad entre el costo de adquisición inicial y la eventual apreciación del valor intrínseco de la acción. Originalmente concebida por Benjamin Graham y David Dodd, esta filosofía ha sido adoptada con éxito por figuras prominentes como Warren Buffett, Charlie Munger, Peter Lynch y John Templeton, así como por gestores de cartera modernos como David Dreman, Daniel Loeb y Seth Klarman.</p>Conceptos clave que impulsan este enfoque:<ul><li><p>Búsqueda de acciones infravaloradas: El objetivo principal consiste en localizar empresas con precios de acciones que no reflejen su valor intrínseco.</p></li><li><p>Evaluación de la salud financiera: Para determinar este valor, los inversores realizan un análisis fundamental exhaustivo de los estados financieros de la empresa, su base de activos, sus métricas de rentabilidad y la distribución de dividendos.</p></li><li><p>Garantizar un margen de seguridad: Comprar acciones a una valoración inferior a su valor intrínseco establece un \"margen de seguridad\", protegiendo eficazmente el capital de riesgos imprevistos a la baja.</p></li><li><p>Compromiso con los horizontes temporales: Normalmente, esta estrategia exige una perspectiva a largo plazo, donde las partes interesadas conservan sus acciones a pesar de las turbulencias temporales del mercado, centrándose en la eventual realización del valor en lugar de en los movimientos inmediatos de los precios.</p></li></ul>"
+        },
+        {
+          id: 11,
+          q: "¿Qué es DCF FCF?",
+          a: "DCF FCF (Discounted Cash Flow basado en Free Cash Flow) es un método de valoración que permite estimar el valor razonable de una empresa mediante el descuento de sus futuros flujos de caja libres. El método parte de la premisa de que el valor de un negocio está determinado por el efectivo que puede generar en el futuro. Los flujos de caja proyectados se descuentan a su valor presente teniendo en cuenta el valor temporal del dinero y los riesgos del negocio. Posteriormente, se consideran la deuda neta y el número de acciones en circulación para calcular el valor razonable estimado por acción."
+        },
+        {
+          id: 12,
+          q: "¿Cuándo conviene utilizar DCF FCF?",
+          a: "El método DCF FCF es especialmente útil para valorar empresas con flujos de caja estables y predecibles, modelos de negocio comprensibles y resultados financieros relativamente consistentes. Permite estimar el valor intrínseco de una empresa independientemente de su cotización actual y compararlo con el precio de mercado de sus acciones. También puede utilizarse para empresas que invierten activamente en su crecimiento, siempre que sea posible realizar previsiones razonables de sus futuros flujos de caja. El método es menos fiable para empresas jóvenes, de rápido crecimiento o sin beneficios, así como para negocios con flujos de caja muy volátiles, ya que el resultado depende en gran medida de las hipótesis sobre el crecimiento futuro y la tasa de descuento."
         }
-
       ];
     }
     else {
@@ -204,8 +223,17 @@ export class FaqComponent implements OnInit {
           id:10,
           q: "What is Value Investing?",
           a: "Understanding the Value Investing Framework<p>The investment landscape features a methodology known as value investing, wherein speculators (investors) acquire equity in public entities perceived by the financial markets as trading beneath their genuine or fair valuation. The ultimate aim revolves around benefiting from the disparity between the initial acquisition cost and the eventual appreciation to the stock's inherent worth. Originally conceived by Benjamin Graham and David Dodd, this philosophy has been successfully adopted by prominent figures such as Warren Buffett, Charlie Munger, Peter Lynch, and John Templeton, as well as modern portfolio managers like David Dreman, Daniel Loeb, and Seth Klarman.</p>Core Concepts Driving This Approach:<ul><li><p>Targeting Undervalued Equities: The primary objective involves locating enterprises with share prices that do not reflect their intrinsic value.</p></li><li><p>Evaluating Financial Health: To pinpoint this value, investors perform a thorough fundamental analysis of the firm's financial statements, asset base, profitability metrics, and dividend distributions.</p></li><li><p>Ensuring a Protective Cushion: Purchasing stocks at a valuation lower than their intrinsic worth establishes a \"margin of safety,\" effectively shielding the capital from unforeseen downside risks.</p></li><li><p>Commitment to Time Horizons: Typically, this strategy demands a long-term perspective, where stakeholders retain shares despite temporary market turbulence, focusing on eventual value realization rather than immediate price movements.</p></li></ul>"
+        },
+        {
+          id: 11,
+          q: "What is DCF FCF?",
+          a: "DCF FCF (Discounted Cash Flow based on Free Cash Flow) is a valuation method used to estimate a company's fair value by discounting its future free cash flows. The method assumes that a business's value is determined by the cash it can generate in the future. Projected cash flows are discounted to their present value, taking into account the time value of money and business risks. Net debt and the number of shares outstanding are then considered to calculate the estimated fair value per share."
+        },
+        {
+          id: 12,
+          q: "When should you use DCF FCF?",
+          a: "The DCF FCF method is particularly useful for valuing companies with stable and predictable cash flows, understandable business models, and relatively consistent financial performance. It helps estimate a company's intrinsic value independently of its current market price and compare that value with the stock's market price. DCF can also be applied to companies investing heavily in growth, provided their future cash flows can be reasonably forecast. The method is less reliable for young, rapidly growing, or unprofitable companies, as well as businesses with highly volatile cash flows, because the results depend heavily on assumptions about future growth and the discount rate."
         }
-
       ];
     }
   }

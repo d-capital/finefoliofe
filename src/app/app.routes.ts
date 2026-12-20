@@ -1,9 +1,10 @@
 import { ActivatedRouteSnapshot, CanActivate, Routes } from '@angular/router';
 import { ArticleComponent } from './components/article/article.component';
 import { LandingComponent } from './pages/landing/landing.component';
+import { PeterLynchLandingComponent } from './pages/peter-lynch-landing/peter-lynch-landing.component';
+import { DcfLandingComponent } from './pages/dcf-landing/dcf-landing.component';
 import { ExchangeComponent } from './components/exchange/exchange.component';
 import { MacrodataComponent } from './pages/macrodata/macrodata.component';
-import { ValuationComponent } from './pages/valuation/valuation.component';
 import { ValuateComponent } from './components/valuate/valuate.component';
 import { AboutComponent } from './pages/about/about.component';
 import { ArticlelistComponent } from './components/articlelist/articlelist.component';
@@ -30,8 +31,10 @@ export const routes: Routes = [
     component: MainLayoutComponent,
     children: [
       { path: '', component: LandingComponent },
+      { path: 'peter-lynch-stock-valuation', component: PeterLynchLandingComponent },
+      { path: 'dcf-valuation-calculator', component: DcfLandingComponent },
       { path: 'cookie-policy', component: CookiePolicyComponent },
-      { path: 'valuation', component: ValuationComponent },
+      { path: 'valuation', redirectTo: 'peter-lynch-stock-valuation', pathMatch: 'full' },
       {
         path: 'stocks/:exchange-ticker/peter-lynch-fair-value-calculator',
         component: ValuateComponent,
@@ -65,8 +68,10 @@ export const routes: Routes = [
     component: MainLayoutComponent,
     children: [
       { path: '', component: LandingComponent },
+      { path: 'peter-lynch-stock-valuation', component: PeterLynchLandingComponent },
+      { path: 'dcf-valuation-calculator', component: DcfLandingComponent },
       { path: 'cookie-policy', component: CookiePolicyComponent },
-      { path: 'valuation', component: ValuationComponent },
+      { path: 'valuation', redirectTo: 'peter-lynch-stock-valuation', pathMatch: 'full' },
       {
         path: 'stocks/:exchange-ticker/peter-lynch-fair-value-calculator',
         component: ValuateComponent,
@@ -100,8 +105,10 @@ export const routes: Routes = [
     component: MainLayoutComponent,
     children: [
       { path: '', component: LandingComponent },
+      { path: 'peter-lynch-stock-valuation', component: PeterLynchLandingComponent },
+      { path: 'dcf-valuation-calculator', component: DcfLandingComponent },
       { path: 'cookie-policy', component: CookiePolicyComponent },
-      { path: 'valuation', component: ValuationComponent },
+      { path: 'valuation', redirectTo: 'peter-lynch-stock-valuation', pathMatch: 'full' },
       {
         path: 'stocks/:exchange-ticker/peter-lynch-fair-value-calculator',
         component: ValuateComponent,
