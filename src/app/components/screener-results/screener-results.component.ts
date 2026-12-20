@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { ScreenerResult } from '../../dto/screener/screener-result.model';
-import { NgFor, NgIf, PercentPipe, DOCUMENT } from '@angular/common';
+import { DecimalPipe, NgFor, NgIf, PercentPipe, DOCUMENT } from '@angular/common';
 import { ScreenerService } from '../../services/screener.service';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -14,7 +14,7 @@ interface Column {
 
 @Component({
   selector: 'app-screener-results',
-  imports: [NgFor, FormsModule, NgIf, PercentPipe],
+  imports: [NgFor, FormsModule, NgIf, DecimalPipe, PercentPipe],
   templateUrl: './screener-results.component.html',
   styleUrl: './screener-results.component.css'
 })

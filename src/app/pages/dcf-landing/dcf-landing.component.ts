@@ -36,14 +36,14 @@ export class DcfLandingComponent implements OnInit {
     if (languagePrefix === 'ru') {
       this.homeUrl = '/ru';
       this.peterLynchUrl = '/ru/peter-lynch-stock-valuation';
-      this.title = 'DCF-калькулятор: оценка внутренней стоимости акций';
+      this.title = 'Калькулятор DCF: оценка внутренней стоимости акций';
       this.subtitle = 'Оцените внутреннюю стоимость компании методом дисконтирования прогнозируемых денежных потоков.';
       this.homeLink = 'Инструменты оценки акций Valestor';
       this.peterLynchLink = 'Сравнить с методом Питера Линча';
       this.adamSmithQuote = {
         screenshot: 'adam-smith-portrait.png',
         screenshotAlt: 'Портрет Адама Смита',
-        text: 'Настоящая цена каждой вещи, то есть то, во что она действительно обходится тому, кто хочет её приобрести, — это труд и хлопоты, затраченные на её получение.',
+        text: 'Настоящая цена каждой вещи, то есть то, во что она действительно обходится тому, кто хочет её приобрести - это труд и хлопоты, затраченные на её получение.',
         author: 'Адам Смит',
         authorSubtitle: 'Шотландский экономист и философ, 1723–1790'
       };

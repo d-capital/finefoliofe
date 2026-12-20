@@ -53,9 +53,12 @@
 .method-link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: right;
   margin-top: auto;
   font-weight: 600;
+}
+.method-arrow {
+  margin-left: 10px;
 }
 
 @media (prefers-reduced-motion: reduce) {

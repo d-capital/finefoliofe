@@ -12,9 +12,9 @@ export class ValuationMethodSelectorComponent {
   @Input() peterLynchTitle = 'Peter Lynch stock valuation';
   @Input() peterLynchDescription = 'Estimate fair value using Peter Lynch’s approach to growth at a reasonable price.';
   @Input() peterLynchUrl = '/peter-lynch-stock-valuation';
-  @Input() peterLynchLink = 'Peter Lynch valuation';
+  @Input() peterLynchLink = '';
   @Input() dcfTitle = 'Discounted cash flow (DCF) valuation';
   @Input() dcfDescription = 'Estimate intrinsic value by discounting a company’s projected future cash flows.';
   @Input() dcfUrl = '/dcf-valuation-calculator';
-  @Input() dcfLink = 'DCF valuation';
+  @Input() dcfLink = '';
 }

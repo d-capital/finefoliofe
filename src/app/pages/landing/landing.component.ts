@@ -31,15 +31,15 @@ export class LandingComponent implements OnInit {
   language: LandingLanguage = 'en';
   peterLynchUrl = '/peter-lynch-stock-valuation';
   dcfUrl = '/dcf-valuation-calculator';
-  title = 'Stock Valuation Tools for Informed Investing';
+  title = 'Stock Value Investing Tools';
   subtitle = 'Explore a stock’s potential with clear, data-driven valuation tools. Choose a method that fits your analysis.';
   methodsHeading = 'Choose your valuation method';
   peterLynchTitle = 'Peter Lynch stock valuation';
   peterLynchDescription = 'Estimate fair value using Peter Lynch’s approach to growth at a reasonable price.';
   dcfTitle = 'Discounted cash flow (DCF) valuation';
   dcfDescription = 'Estimate intrinsic value by discounting a company’s projected future cash flows.';
-  peterLynchLink = 'Peter Lynch valuation';
-  dcfLink = 'DCF valuation';
+  peterLynchLink = '';
+  dcfLink = '';
 
   constructor(
     private titleService: Title,
@@ -54,27 +54,27 @@ export class LandingComponent implements OnInit {
     if (this.language === 'ru') {
       this.peterLynchUrl = '/ru/peter-lynch-stock-valuation';
       this.dcfUrl = '/ru/dcf-valuation-calculator';
-      this.title = 'Оценка акций — инструменты для инвесторов | Valestor';
-      this.subtitle = 'Оцените потенциал акций с помощью понятных инструментов фундаментального анализа. Выберите подходящий метод.';
+      this.title = 'Инструменты стоимостного инвестирования';
+      this.subtitle = 'Оцените потенциал акций с помощью понятных инструментов фундаментального анализа. Выберите один подходящий метод или сравните их все сразу.';
       this.methodsHeading = 'Выберите метод оценки';
       this.peterLynchTitle = 'Оценка акций по методу Питера Линча';
-      this.peterLynchDescription = 'Оцените справедливую стоимость акций с помощью подхода Питера Линча к инвестициям в рост по разумной цене.';
+      this.peterLynchDescription = 'Оцените справедливую стоимость акций с помощью метода Питера Линча используя рост чистой прибыли.';
       this.dcfTitle = 'Оценка акций методом DCF';
       this.dcfDescription = 'Рассчитайте внутреннюю стоимость, дисконтируя прогнозируемые денежные потоки.';
-      this.peterLynchLink = 'Метод Питера Линча';
-      this.dcfLink = 'Оценка методом DCF';
+      this.peterLynchLink = '';
+      this.dcfLink = '';
     } else if (this.language === 'es') {
       this.peterLynchUrl = '/es/peter-lynch-stock-valuation';
       this.dcfUrl = '/es/dcf-valuation-calculator';
-      this.title = 'Herramientas de valoración de acciones para invertir | Valestor';
+      this.title = 'Herramientas de valoración de acciones para invertir';
       this.subtitle = 'Analiza el potencial de una acción con herramientas claras de valoración fundamental. Elige el método que mejor se adapte a tu análisis.';
       this.methodsHeading = 'Elige un método de valoración';
       this.peterLynchTitle = 'Valoración de acciones de Peter Lynch';
       this.peterLynchDescription = 'Estima el valor razonable con el enfoque de Peter Lynch de crecimiento a un precio razonable.';
       this.dcfTitle = 'Valoración por flujo de caja descontado (DCF)';
       this.dcfDescription = 'Explora el valor intrínseco descontando los flujos de caja futuros proyectados.';
-      this.peterLynchLink = 'Explora el método de Peter Lynch';
-      this.dcfLink = 'Explora la valoración DCF';
+      this.peterLynchLink = '';
+      this.dcfLink = '';
     }
 
     this.titleService.setTitle(this.title);
