@@ -14,7 +14,9 @@ export class DcfLandingComponent implements OnInit {
   homeUrl = '/';
   peterLynchUrl = '/peter-lynch-stock-valuation';
   title = 'DCF Valuation Calculator: Estimate Intrinsic Stock Value';
+  metaTitle = 'DCF Valuation Calculator: Estimate Intrinsic Stock Value | Valestor.com'
   subtitle = 'Use discounted cash flow analysis to estimate a company’s intrinsic value from projected future cash flows.';
+  metaDescription = 'Use discounted cash flow analysis to estimate a company’s intrinsic value from projected future cash flows.';
   homeLink = 'Valestor stock valuation tools';
   peterLynchLink = 'Compare with Peter Lynch stock valuation';
   adamSmithQuote: QuoteSectionContent = {
@@ -37,7 +39,9 @@ export class DcfLandingComponent implements OnInit {
       this.homeUrl = '/ru';
       this.peterLynchUrl = '/ru/peter-lynch-stock-valuation';
       this.title = 'Калькулятор DCF: оценка внутренней стоимости акций';
+      this.metaTitle = 'Калькулятор DCF: оценка внутренней стоимости акций | Valestor.com';
       this.subtitle = 'Оцените внутреннюю стоимость компании методом дисконтирования прогнозируемых денежных потоков.';
+      this.metaDescription = 'Оцените внутреннюю стоимость компании методом дисконтирования прогнозируемых денежных потоков.';
       this.homeLink = 'Инструменты оценки акций Valestor';
       this.peterLynchLink = 'Сравнить с методом Питера Линча';
       this.adamSmithQuote = {
@@ -51,6 +55,8 @@ export class DcfLandingComponent implements OnInit {
       this.homeUrl = '/es';
       this.peterLynchUrl = '/es/peter-lynch-stock-valuation';
       this.title = 'Calculadora DCF: valor intrínseco de acciones';
+      this.metaTitle = 'Calculadora DCF: valor intrínseco de acciones | Valestor.com';
+      this.metaDescription = 'Utiliza el análisis de flujo de caja descontado para estimar el valor intrínseco de una empresa a partir de sus flujos futuros proyectados.';
       this.subtitle = 'Utiliza el análisis de flujo de caja descontado para estimar el valor intrínseco de una empresa a partir de sus flujos futuros proyectados.';
       this.homeLink = 'Herramientas de valoración de acciones de Valestor';
       this.peterLynchLink = 'Comparar con la valoración de Peter Lynch';
@@ -63,10 +69,10 @@ export class DcfLandingComponent implements OnInit {
       };
     }
 
-    this.titleService.setTitle(this.title);
+    this.titleService.setTitle(this.metaTitle);
     this.metaService.updateTag({
       name: 'description',
-      content: this.subtitle
+      content: this.metaDescription
     });
   }
 }
