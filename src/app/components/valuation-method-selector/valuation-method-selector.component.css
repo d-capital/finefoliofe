@@ -1,5 +1,6 @@
 .valuation-method-selector {
   text-align: center;
+  margin-top: 200px;
 }
 
 .valuation-method-selector h2 {
@@ -64,5 +65,12 @@
 @media (prefers-reduced-motion: reduce) {
   .method-card {
     transition: none;
+  }
+}
+
+@media (max-width:768px){
+  .valuation-method-selector {
+    text-align: center;
+    margin-top: 110px;
   }
 }
