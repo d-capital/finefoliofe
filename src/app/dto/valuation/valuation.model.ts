@@ -13,4 +13,8 @@ export interface ValuationResult {
   peg: number;
   averagePeg: number;
   averageSectorPeg: number;
+  averagePe: number;
+  averageHistoricPe: number;
+  averageSectorPe: number;
+  priceEarningsHistory?: { year: number; value: number }[];
 }

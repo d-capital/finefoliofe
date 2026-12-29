@@ -168,6 +168,12 @@ export class ValuateComponent implements OnInit {
   averagePegMoexExplanation: string = "";
   averageSectorPegLabel: string = "";
   averageSectorPegExplanation: string = "";
+  averagePeLabel: string = "";
+  averageHistoricPeLabel: string = "";
+  averagePeUsExplanation: string = "";
+  averagePeMoexExplanation: string = "";
+  averageSectorPeLabel: string = "";
+  averageSectorPeExplanation: string = "";
 
   pegFairLabel:string = "Stock is fairly valued according to Peter Lynch value investing model.";
   pegOverLabel:string = "Stock is overvalued according to Peter Lynch value investing model.";
@@ -610,6 +616,12 @@ export class ValuateComponent implements OnInit {
     this.averagePegMoexExplanation = this.getLabel('averagePegMoexExplanation', this.averagePegMoexExplanation);
     this.averageSectorPegLabel = this.getLabel('averageSectorPegLabel', this.averageSectorPegLabel);
     this.averageSectorPegExplanation = this.getLabel('averageSectorPegExplanation', this.averageSectorPegExplanation);
+    this.averagePeLabel = this.getLabel('averagePeLabel', this.averagePeLabel);
+    this.averageHistoricPeLabel = this.getLabel('averageHistoricPeLabel', this.averageHistoricPeLabel);
+    this.averagePeUsExplanation = this.getLabel('averagePeUsExplanation', this.averagePeUsExplanation);
+    this.averagePeMoexExplanation = this.getLabel('averagePeMoexExplanation', this.averagePeMoexExplanation);
+    this.averageSectorPeLabel = this.getLabel('averageSectorPeLabel', this.averageSectorPeLabel);
+    this.averageSectorPeExplanation = this.getLabel('averageSectorPeExplanation', this.averageSectorPeExplanation);
     this.fcfLabel = this.getLabel('fcfLabel', this.fcfLabel);
     this.deLabel = this.getLabel('deLabel', this.deLabel);
     this.reliableDataSources = this.getLabel('reliableDataSources', this.reliableDataSources);
