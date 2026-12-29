@@ -992,6 +992,114 @@
   {
     "language": "en",
     "component": "valuate",
+    "label": "averagePeLabel",
+    "text": "Average P/E"
+  },
+  {
+    "language": "ru",
+    "component": "valuate",
+    "label": "averagePeLabel",
+    "text": "Средний P/E"
+  },
+  {
+    "language": "es",
+    "component": "valuate",
+    "label": "averagePeLabel",
+    "text": "P/E promedio"
+  },
+  {
+    "language": "en",
+    "component": "valuate",
+    "label": "averageHistoricPeLabel",
+    "text": "Average historical P/E"
+  },
+  {
+    "language": "ru",
+    "component": "valuate",
+    "label": "averageHistoricPeLabel",
+    "text": "Средний исторический P/E"
+  },
+  {
+    "language": "es",
+    "component": "valuate",
+    "label": "averageHistoricPeLabel",
+    "text": "P/E histórico promedio"
+  },
+  {
+    "language": "en",
+    "component": "valuate",
+    "label": "averagePeUsExplanation",
+    "text": "For NYSE and NASDAQ stocks, this is the S&P 500 average P/E."
+  },
+  {
+    "language": "ru",
+    "component": "valuate",
+    "label": "averagePeUsExplanation",
+    "text": "Для акций NYSE и NASDAQ это среднее значение P/E для индекса S&P 500."
+  },
+  {
+    "language": "es",
+    "component": "valuate",
+    "label": "averagePeUsExplanation",
+    "text": "Para las acciones de NYSE y NASDAQ, este es el P/E promedio del S&P 500."
+  },
+  {
+    "language": "en",
+    "component": "valuate",
+    "label": "averagePeMoexExplanation",
+    "text": "For MOEX stocks, this is the IMOEX average P/E."
+  },
+  {
+    "language": "ru",
+    "component": "valuate",
+    "label": "averagePeMoexExplanation",
+    "text": "Для акций MOEX это среднее значение P/E для индекса IMOEX."
+  },
+  {
+    "language": "es",
+    "component": "valuate",
+    "label": "averagePeMoexExplanation",
+    "text": "Para las acciones de MOEX, este es el P/E promedio del IMOEX."
+  },
+  {
+    "language": "en",
+    "component": "valuate",
+    "label": "averageSectorPeLabel",
+    "text": "Average sector P/E"
+  },
+  {
+    "language": "ru",
+    "component": "valuate",
+    "label": "averageSectorPeLabel",
+    "text": "Средний P/E сектора"
+  },
+  {
+    "language": "es",
+    "component": "valuate",
+    "label": "averageSectorPeLabel",
+    "text": "P/E promedio del sector"
+  },
+  {
+    "language": "en",
+    "component": "valuate",
+    "label": "averageSectorPeExplanation",
+    "text": "This is the average P/E of companies in the same sector."
+  },
+  {
+    "language": "ru",
+    "component": "valuate",
+    "label": "averageSectorPeExplanation",
+    "text": "Это средний P/E компаний в том же секторе."
+  },
+  {
+    "language": "es",
+    "component": "valuate",
+    "label": "averageSectorPeExplanation",
+    "text": "Este es el P/E promedio de las empresas del mismo sector."
+  },
+  {
+    "language": "en",
+    "component": "valuate",
     "label": "datapoints1",
     "text": "<b>Price</b> - close price of an asset from TradingView (updates when you open the page)"
   },
