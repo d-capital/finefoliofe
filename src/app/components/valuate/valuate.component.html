@@ -137,43 +137,7 @@
               <p *ngIf="noValuationAvailable">{{ noPegExplanation }}</p>
             </section>
 
-            <section class="card valuate-section">
-              <h2>{{ peTtmLabel }}</h2>
-              <p *ngIf="stockInfo.peTtm != null" class="h1-style">{{ uiRounding(stockInfo.peTtm) }}</p>
-              <p *ngIf="stockInfo.peTtm == null" class="h1-style">{{ naText }}</p>
-              <p *ngIf="valuation.averageHistoricPe != null">
-                {{ averageHistoricPeLabel }}: {{ uiRounding(valuation.averageHistoricPe) }}.
-              </p>
-              <p *ngIf="valuation.averagePe != null">
-                {{ averagePeLabel }}: {{ uiRounding(valuation.averagePe) }}.
-                <ng-container *ngIf="stockInfo.exchange === 'NYSE' || stockInfo.exchange === 'NASDAQ'">{{ averagePeUsExplanation }}</ng-container>
-                <ng-container *ngIf="stockInfo.exchange === 'MOEX'">{{ averagePeMoexExplanation }}</ng-container>
-              </p>
-              <p *ngIf="valuation.averageSectorPe != null">
-                {{ averageSectorPeLabel }}: {{ uiRounding(valuation.averageSectorPe) }}.
-                {{ averageSectorPeExplanation }}
-              </p>
-              <div *ngIf="valuation.priceEarningsHistory && valuation.priceEarningsHistory.length > 0" class="table-wrapper">
-                <table class="financial-table">
-                  <thead>
-                    <tr>
-                      <th>{{ metricLabel }}</th>
-                      <th *ngFor="let item of valuation.priceEarningsHistory">
-                        {{ item.year }}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>{{ peTtmLabel }}</td>
-                      <td *ngFor="let item of valuation.priceEarningsHistory">
-                        {{ uiRounding(item.value) }}
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
+            
 
             <section class="card valuate-section">
               <h2>{{ howFairPriceWasCalulated }}</h2>
@@ -281,6 +245,44 @@
                 ₽{{ uiRounding(stockInfo.epsTtm) }}
               </p>
               <p>{{ epsTtmExplanation }}</p>
+            </section>
+
+            <section class="card valuate-section">
+              <h2>{{ peTtmLabel }}</h2>
+              <p *ngIf="stockInfo.peTtm != null" class="h1-style">{{ uiRounding(stockInfo.peTtm) }}</p>
+              <p *ngIf="stockInfo.peTtm == null" class="h1-style">{{ naText }}</p>
+              <p *ngIf="valuation.averageHistoricPe != null">
+                {{ averageHistoricPeLabel }}: {{ uiRounding(valuation.averageHistoricPe) }}.
+              </p>
+              <p *ngIf="valuation.averagePe != null">
+                {{ averagePeLabel }}: {{ uiRounding(valuation.averagePe) }}.
+                <ng-container *ngIf="stockInfo.exchange === 'NYSE' || stockInfo.exchange === 'NASDAQ'">{{ averagePeUsExplanation }}</ng-container>
+                <ng-container *ngIf="stockInfo.exchange === 'MOEX'">{{ averagePeMoexExplanation }}</ng-container>
+              </p>
+              <p *ngIf="valuation.averageSectorPe != null">
+                {{ averageSectorPeLabel }}: {{ uiRounding(valuation.averageSectorPe) }}.
+                {{ averageSectorPeExplanation }}
+              </p>
+              <div *ngIf="valuation.priceEarningsHistory && valuation.priceEarningsHistory.length > 0" class="table-wrapper">
+                <table class="financial-table">
+                  <thead>
+                    <tr>
+                      <th>{{ metricLabel }}</th>
+                      <th *ngFor="let item of valuation.priceEarningsHistory">
+                        {{ item.year }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>{{ peTtmLabel }}</td>
+                      <td *ngFor="let item of valuation.priceEarningsHistory">
+                        {{ uiRounding(item.value) }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </section>
 
             <!-- Lynch explanation -->
